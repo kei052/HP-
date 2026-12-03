@@ -1,0 +1,7 @@
+① アプリ用 フォルダーを開く
+② 古い Windowsで起動.bat を Windowsで起動_旧.bat などに名前変更
+③ このZIP内の Windowsで起動.bat を アプリ用 にコピー
+④ Windowsで起動.bat をダブルクリック
+⑤ Chromeで http://localhost:8000/mypage.html を開く
+
+Google Cloudの設定や google-client-id.txt は変更しなくて大丈夫です。
