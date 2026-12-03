@@ -1,4 +1,4 @@
-const CACHE_NAME = "lecture-support-pwa-v7-clean-install";
+const CACHE_NAME = "lecture-support-pwa-v8-ranking-fix";
 
 const APP_FILES = [
   "./",
@@ -22,9 +22,9 @@ const APP_FILES = [
 
 self.addEventListener("install", event => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(APP_FILES))
+    caches.open(CACHE_NAME).then(cache => cache.addAll(APP_FILES.map(file => new Request(file, {cache: "reload"}))))
   );
-  self.skipWaiting();
+  event.waitUntil(self.skipWaiting());
 });
 
 self.addEventListener("activate", event => {
@@ -33,7 +33,7 @@ self.addEventListener("activate", event => {
       names.filter(name => name !== CACHE_NAME).map(name => caches.delete(name))
     ))
   );
-  self.clients.claim();
+  event.waitUntil(self.clients.claim());
 });
 
 self.addEventListener("fetch", event => {
@@ -42,11 +42,15 @@ self.addEventListener("fetch", event => {
   // Never cache user accounts or live backend catalog/API responses.
   if (path.startsWith("/api/") || path.startsWith("/backend/") || ["/courses","/jobs","/qualifications"].includes(path)) return;
 
+  // Ranking pages must not reuse an outdated HTTP-cache response.
+  const rankingPage = /\/(jobs|licenses)\.html$/.test(path);
   event.respondWith(
-    fetch(event.request)
+    fetch(event.request, rankingPage ? {cache: "reload"} : {})
       .then(response => {
-        const copy = response.clone();
-        caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
+        if (response.ok) {
+          const copy = response.clone();
+          event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy)));
+        }
         return response;
       })
       .catch(() => caches.match(event.request))
