@@ -585,24 +585,13 @@ async function(){
         applyNewestAcademicHistory();
 
 
-        const savedHomeState =
-            getHomeDisplayState();
-
-
-        renderPeriodCompare(
-            savedHomeState.checkedPeriods
-        );
-
-
+        // このページにはホームの学期比較欄がないため、ランキングだけを表示する。
         updateCandidates();
 
         updateSideInfo();
 
-
-        switchTab(
-            savedHomeState.currentTab,
-            false
-        );
+        // CSVの読み込み完了後に、このページ専用のランキングを表示する。
+        switchTab("license", false);
 
 
     }catch(e){
@@ -1637,6 +1626,7 @@ function renderPeriodCompare(
             "periodCompareArea"
         );
 
+    if(!area) return;
 
     area.innerHTML =
         periodList
@@ -3379,6 +3369,7 @@ function updateCandidates(){
             "candidateList"
         );
 
+    if(!list) return;
 
     list.innerHTML = "";
 
@@ -3611,7 +3602,7 @@ function addQualification(name){const data=readObj(QUAL_PLAN,{planned:[],done:[]
 function completeQualification(name){const data=readObj(QUAL_PLAN,{planned:[],done:[]});data.planned=data.planned.filter(x=>x!==name);if(!data.done.includes(name))data.done.push(name);localStorage.setItem(QUAL_PLAN,JSON.stringify(data));renderQualifications()}
 function removeQualification(name){const data=readObj(QUAL_PLAN,{planned:[],done:[]});data.planned=data.planned.filter(x=>x!==name);data.done=data.done.filter(x=>x!==name);localStorage.setItem(QUAL_PLAN,JSON.stringify(data));renderQualifications()}
 function renderQualifications(){const el=document.getElementById('qualificationPanel');if(!el)return;const data=readObj(QUAL_PLAN,{planned:[],done:[]});const all=[...new Set(licenseRows.map(x=>x.license).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ja'));const q=(document.getElementById('qualificationSearch')?.value||'').toLocaleLowerCase();el.innerHTML=`<h3>資格を検索・管理</h3><p class="small">取得予定と取得済みは別々に保存されます。</p>${all.filter(n=>n.toLocaleLowerCase().includes(q)).map(n=>{const done=data.done.includes(n),plan=data.planned.includes(n);return `<div class="manage-item"><div><b>${esc(n)}</b> ${done?'<span class="status-chip">取得済み</span>':plan?'<span class="status-chip">取得予定</span>':''}</div><div>${done?`<button onclick='removeQualification(${JSON.stringify(n)})'>取り消す</button>`:plan?`<button onclick='completeQualification(${JSON.stringify(n)})'>取得済みにする</button><button onclick='removeQualification(${JSON.stringify(n)})'>予定から外す</button>`:`<button onclick='addQualification(${JSON.stringify(n)})'>取得予定に追加</button><button onclick='completeQualification(${JSON.stringify(n)})'>取得済み</button>`}</div></div>`}).join('')||'<p>該当する資格はありません</p>'}`}
-window.addEventListener('load',()=>{document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('active',a.dataset.nav===PAGE_KIND));if(PAGE_KIND==='job'){switchTab('job',false);const sel=document.getElementById('plannedLecture');if(sel)sel.innerHTML='<option value="">講義を選択</option>'+allQuestionLectures.map(n=>`<option>${esc(n)}</option>`).join('');refreshPanels();}if(PAGE_KIND==='license'){switchTab('license',false);renderQualifications();}if(PAGE_KIND==='home'){switchTab('job',false);}}, {once:true});
+window.addEventListener('load',()=>{document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('active',a.dataset.nav===PAGE_KIND));if(PAGE_KIND==='job'){switchTab('job',false);const sel=document.getElementById('plannedLecture');if(sel)sel.innerHTML='<option value="">講義を選択</option>'+allQuestionLectures.map(n=>`<option>${esc(n)}</option>`).join('');refreshPanels();}if(PAGE_KIND==='license'){renderQualifications();}if(PAGE_KIND==='home'){switchTab('job',false);}}, {once:true});
 </script>
 </body>
 </html>
