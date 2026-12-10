@@ -86,7 +86,21 @@ window.RishuData = (() => {
   function period(r){return (r?.periods||r?.selectedPeriods||[])[0]||r?.period||''}
   const periodRank=p=>{const m=String(p||'').match(/([1-4])年(前期|後期)/);return m?Number(m[1])*2+(m[2]==='後期'?1:0):0};
   function latest(){return history().slice().sort((a,b)=>periodRank(period(a))-periodRank(period(b))).at(-1)||null}
-  function completed(){const h=latest();const list=h?.subjects||h?.selectedLectures||h?.lectures||[];return new Set(list.map(x=>norm(typeof x==='string'?x:x?.name)))}
+  function completed(){
+    // 診断履歴は学年・学期ごとに保存される。最新学期だけを見ると過去の取得単位が消えてしまう。
+    // 同じ科目を複数の学期で選んでも一度だけ数える。
+    const done = new Set();
+    for (const entry of history()) {
+      const list = entry?.subjects || entry?.selectedLectures || entry?.lectures || [];
+      if (!Array.isArray(list)) continue;
+      for (const course of list) {
+        const name = typeof course === 'string' ? course : (course?.name || course?.course_name || course?.['講義名']);
+        const key = norm(name);
+        if (key) done.add(key);
+      }
+    }
+    return done;
+  }
   const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key)||'null')??fallback}catch{return fallback}};
   const save=(key,value)=>localStorage.setItem(key,JSON.stringify(value));
   return {catalog,parse,norm,history,period,latest,completed,read,save};

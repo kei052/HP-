@@ -61,3 +61,9 @@ body.rishu-enhanced.rishu-collapsed{--rishu-side:62px}
 .rishu-credit-condition{font-size:11px;margin-left:10px;color:#627c93}
 .rishu-credit-sub p{margin:7px 0}
 @media(max-width:720px){.rishu-enhanced .rishu-bottom{overflow-x:auto}.rishu-bottom a{min-width:54px}.rishu-dialog{max-height:90dvh}.rishu-overview{grid-template-columns:repeat(2,minmax(0,1fr))}.rishu-plan-actions{width:100%}.rishu-plan-actions select{flex:1}.rishu-stat strong{font-size:22px}}
+/* 名桜大学アカウント・端末同期。既存のネイビー/ブルーをそのまま使用 */
+.rishu-auth-login,.rishu-auth-logged{margin-top:12px}
+.rishu-auth-logged .rishu-account-address{display:block;overflow-wrap:anywhere;margin:4px 0 10px}
+.rishu-account-logout,.rishu-account-choice{background:#eaf3fc;color:#163b60;border:1px solid #dbe5ef;border-radius:8px;padding:9px 14px;cursor:pointer;margin:7px 8px 7px 0}
+.rishu-sync-conflict{margin-top:12px;padding:10px 13px;border:1px solid #dbe5ef;border-radius:9px}
+.rishu-account-panel [hidden]{display:none!important}

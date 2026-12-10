@@ -1,0 +1,22 @@
+履修ガチ勢 | GitHubアップロード用（認証・履修記録なし）
+
+このフォルダーは過去にお渡しした「履修ガチ勢_ログインやり直し版.zip」から、安全な配布用コードを取り出したものです。
+実際に今PCで使っているクライアントID、大学のパスワード、学生データ、SQLiteデータベースは入っていません。
+
+【GitHubへのアップロード手順】
+1. このZIPを右クリック→「すべて展開」。
+2. GitHubで作成した非公開リポジトリ rishu-gachizei を開く。
+3. 「uploading an existing file」（または Add file → Upload files）を選ぶ。
+4. 展開後のフォルダーを開き、そこにあるファイルとフォルダーをアップロード欄へドラッグ＆ドロップする。
+   ※ .gitignore が含まれていることを確認。
+   ※ ZIPそのものをアップロードしない。解凍した中身をアップロードする。
+   ※ フォルダー階層（backend, icons, js）が崩れないようにする。
+5. 「Commit changes」を押す。
+
+【重要】
+- google-client-id.txt と backend/users.sqlite3 は入れないでください。
+- GitHubにあるコードはバックアップ兼デプロイ用で、今PCで動作しているアプリを置き換える必要はありません。
+- このZIPはGitHubコード保管用です。これだけではRenderに公開できません。現在のSQLiteバックエンドをNeon等へ移行し、公開環境のセキュリティ確認が必要です。
+- Googleログイン用 CLIENT_ID は、Renderでは環境変数 GOOGLE_CLIENT_ID で指定する予定です。
+- ローカルで起動する場合は、google-client-id.example.txtをgoogle-client-id.txtという名前でコピーして、ご自分のクライアントIDを設定してください。
+- 現在のアプリには本番公開用のセキュリティ点検が必要です。大学の学生全員にはまだ共有しないでください。
